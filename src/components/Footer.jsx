@@ -53,7 +53,7 @@ const Footer = () => {
             </motion.a>
 
             <motion.a
-              href="tel:+919199455366"
+              // href="tel:+919199455366"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-base transition-all duration-300"
