@@ -24,13 +24,14 @@ const ContactForm = () => {
       const data = await res.json();
       if (data.success) {
         setStatus('success');
+        window.AllAPI?.track('contact_success');
         setForm({ name: '', email: '', subject: '', message: '' });
       } else {
-        setStatus('error');
+        window.AllAPI?.track('contact_error'); setStatus('error');
         setErrorMsg(data.error || 'Something went wrong. Please try again.');
       }
     } catch {
-      setStatus('error');
+      window.AllAPI?.track('contact_error'); setStatus('error');
       setErrorMsg('Could not reach the server. Make sure the mail server is running.');
     }
   };

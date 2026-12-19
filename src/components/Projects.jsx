@@ -175,14 +175,14 @@ const FeaturedCard = ({ project, index }) => (
 
         <div className="relative z-20 flex items-center gap-4">
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer"
+            <a data-analytics="project_source" href={project.github} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-300 hover:text-white"
               style={{ border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.65)' }}>
               <Github className="h-4 w-4" /> GitHub
             </a>
           )}
           {project.live && project.live !== '#' && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer"
+            <a data-analytics="project_demo" href={project.live} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300 hover:brightness-110"
               style={{ background: `${project.accent}20`, color: project.accent, border: `1px solid ${project.accent}30` }}>
               <ExternalLink className="h-4 w-4" /> Live Demo
@@ -247,13 +247,13 @@ const SmallCard = ({ project, index }) => (
         </div>
         <div className="flex gap-2 ml-4 shrink-0">
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer"
+            <a data-analytics="project_source" href={project.github} target="_blank" rel="noopener noreferrer"
               className="p-2 rounded-lg transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
               <Github className="w-5 h-5 hover:text-white" />
             </a>
           )}
           {project.live && project.live !== '#' && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer"
+            <a data-analytics="project_demo" href={project.live} target="_blank" rel="noopener noreferrer"
               className="p-2 rounded-lg transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
               <ArrowUpRight className="w-5 h-5 hover:text-white" />
             </a>
