@@ -1,60 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  body {
-    @apply bg-background text-text font-sans antialiased overflow-x-hidden;
-    background-color: #0D0D0F;
-  }
-
-  ::selection {
-    background: rgba(0, 255, 255, 0.2);
-    color: #fff;
-  }
+﻿*{box-sizing:border-box}
+:root{--ink:#133b39;--red:#ae3921;--paper:#fff6e2;--line:#cbbfa4;color:var(--ink);background:var(--paper);font:16px Arial,sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3{margin:0}
+a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:600;transition:color .2s,transform .2s}
+a:hover{color:var(--red);transform:translateY(-2px)}
+svg{width:19px;height:19px}
+header:before,section:first-of-type:before,footer:before{content:"";display:block;height:12px;background:conic-gradient(from 45deg,#cc4929 25%,#ffc85c 0 50%,#14534e 0 75%,#ffc85c 0) 0 0/24px 24px;border-block:2px solid var(--ink)}
+nav,section,.hero{width:min(88%,1220px);margin:auto}
+nav,.actions,.social,.brand,.job,dialog div,.bio{display:flex;align-items:center;gap:clamp(20px,3vw,48px)}
+nav{height:90px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{margin-right:auto;gap:10px;font:bold 28px Georgia}
+.brand img{width:44px}
+.outline,.solid{border:1.5px solid;border-radius:40px;padding:12px 21px}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;padding:clamp(42px,5vw,85px) 0;gap:2%}
+.art{width:100%;animation:appear 1s ease-out,drift 7s ease-in-out infinite alternate}
+.intro{animation:appear .7s ease-out}
+@keyframes appear{from{opacity:0;translate:0 20px}}
+@keyframes drift{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.available,small{font:bold 12px/1.5 Arial;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.available{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.available:before{content:"";width:9px;height:9px;border-radius:100%;background:#22825b;box-shadow:0 0 0 5px #29845520}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+h1{font-size:min(11.3vw,158px);letter-spacing:-.078em;line-height:1.16;margin:15px 0 10px -.04em}
+em,i{color:var(--red)}
+i{font:70% Arial;vertical-align:middle}
+h3{font-size:clamp(24px,2.35vw,34px);letter-spacing:-.035em}
+p{color:#455654;line-height:1.65}
+.hero p{max-width:495px;font-size:clamp(16px,1.3vw,19px)}
+.actions{margin:32px 0}
+.solid{background:var(--red);color:white;padding:16px 26px;border:none}
+.solid:hover{background:var(--ink);color:white}
+.social{font-size:14px;gap:24px}
+section{padding:65px 0;border-top:1px solid var(--line)}
+section:first-of-type{padding-top:0;border:none}
+section:first-of-type:before{margin-bottom:65px}
+h2{font-size:clamp(40px,5.5vw,80px);letter-spacing:-.06em;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:54px 4%}
+button{border:0;background:none;color:inherit;cursor:pointer;padding:0}
+article button{width:100%;display:block;position:relative;border:1px solid;border-radius:16px;overflow:hidden;margin-bottom:22px;background:#edc88b;padding:6% 6% 0}
+article:nth-child(2) button{background:#84aca1}
+article:nth-child(3) button{background:#e79b73}
+article:nth-child(4) button{background:#b6c8cb}
+article img{width:100%;aspect-ratio:1.62;object-fit:cover;object-position:top;display:block;border-radius:7px 7px 0 0;transition:transform .45s}
+article button:hover img{transform:scale(1.05)}
+article span{position:absolute;bottom:12px;right:12px;padding:9px 14px;background:var(--ink);color:white;border-radius:20px}
+article h3{margin-top:7px}
+.source,.job a,#about a{color:var(--red)}
+.source{float:right}
+b,time,.source{font-size:14px;color:var(--ink)}
+.job{padding:30px 0;border-top:1px solid var(--line);align-items:flex-start}
+.job img{width:145px;height:84px;object-fit:contain;padding:12px;background:white;border-radius:10px}
+.job h3{margin-bottom:7px}
+.job div{flex:1}
+time{float:right}
+.bio img{width:32%;aspect-ratio:4/5;object-fit:cover}
+.bio{margin-bottom:65px}
+footer{text-align:center;background:var(--ink);color:var(--paper);padding-bottom:36px}
+footer small{display:block;margin:70px auto 12px;color:#ffcc74}
+footer h2{margin-bottom:14px}
+footer>a{font-size:clamp(18px,3vw,36px)}
+footer .actions{justify-content:center}
+footer a:hover{color:#ffcc74}
+dialog{width:min(95%,1100px);padding:14px;border:none;background:var(--paper);color:inherit}
+dialog::backdrop{background:#081c1adb}
+dialog img{display:block;width:100%;max-height:78vh;object-fit:contain}
+dialog button{margin-left:auto;padding:8px}
+.print{display:none}
+@media(max-width:800px){
+nav{height:72px;gap:16px}
+nav>a:nth-child(4){display:none}
+.hero,.grid{grid-template-columns:100%;gap:42px}
+.hero{text-align:center}
+.hero p,.art{margin-inline:auto}
+.art{max-width:430px}
+.actions,.social,.available{justify-content:center}
+h1{font-size:min(22vw,125px)}
+.job,.bio{display:block}
+.job img{margin-bottom:14px}
+.bio img{width:100%;aspect-ratio:1.5;margin-bottom:24px}
+time{display:block;float:none;margin-bottom:8px}
 }
-
-@layer utilities {
-  .glass-panel {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
-  }
-
-  /* Cyan-style gradient like karanjot.co.in */
-  .text-gradient {
-    background: linear-gradient(135deg, #00ffff 0%, #00e5ff 40%, #0080ff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Cyan glow for buttons / interactive elements */
-  .glow-cyan {
-    box-shadow: 0 0 20px rgba(0, 255, 255, 0.35), 0 0 40px rgba(0, 255, 255, 0.15);
-  }
-
-  .glow-cyan-sm {
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
-  }
+@media(max-width:550px){
+nav{flex-wrap:wrap;height:auto;padding:14px 0;justify-content:center;gap:14px 24px}
+.brand{font-size:23px}
+.brand img{width:33px}
+nav>a:nth-child(4){display:flex}
+.outline{order:-1;padding:8px 14px}
+.brand{order:-2;min-width:45%}
+.available{font-size:10px;letter-spacing:1px}
+.hero h3{font-size:5.6vw}
+.actions,.social{gap:18px;font-size:14px}
+.solid{padding:14px 17px}
+section{padding:42px 0}
 }
-
-/* noise overlay */
-.noise::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@page{size:A4;margin:12mm 15mm}
+@media print{
+header,.hero,footer,article button,.job img,.bio img,section:first-of-type:before{display:none}
+.print,.grid,.job,.bio{display:block;margin:0}
+main{display:flex;flex-direction:column}
+#work{order:1}
+body{background:white;font:9pt/1.25 Arial}
+section,.job{width:100%;padding:0;border:none}
+h1{font-size:25pt;margin:0}
+h2{font-size:14pt;margin:7pt 0 3pt;border-bottom:1px solid}
+h3,.job h3,article h3{font:bold 10pt Arial;display:inline;margin:0 5pt 0 0}
+p{line-height:1.25;margin:2pt 0 4pt}
+small,time,b,.source{font-size:8.5pt;letter-spacing:0}
+small{float:right}
+article b,.source,svg{display:none}
 }
-
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0D0D0F; }
-::-webkit-scrollbar-thumb { background: rgba(0, 255, 255, 0.2); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 255, 0.4); }
-
-/* Animation delay helpers */
-.animation-delay-2000 { animation-delay: 2s; }
-.animation-delay-4000 { animation-delay: 4s; }
+@media screen and (max-width:550px){
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 0}
+.brand{grid-column:span 2}
+.outline{justify-self:end;white-space:nowrap;padding:8px 10px}
+nav>a:nth-child(3){justify-self:center}
+nav>a:nth-child(4){justify-self:end}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+article,.job,.bio{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 28%}
+}
+}

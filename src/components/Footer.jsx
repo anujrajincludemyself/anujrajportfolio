@@ -52,20 +52,7 @@ const Footer = () => {
               anujraj24go@gmail.com
             </motion.a>
 
-            <motion.a
-              // href="tel:+919199455366"
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-base transition-all duration-300"
-              style={{
-                border: '1px solid rgba(255,255,255,0.15)',
-                background: 'rgba(255,255,255,0.04)',
-                color: 'rgba(255,255,255,0.75)',
-              }}
-            >
-              <Phone className="w-5 h-5" />
-              +91 9199 455 366
-            </motion.a>
+            
           </div>
         </motion.div>
 
