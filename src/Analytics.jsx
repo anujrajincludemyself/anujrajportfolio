@@ -2,10 +2,16 @@ import { useEffect } from 'react'
 
 export default function Analytics() {
   useEffect(() => {
-    const base = import.meta.env.VITE_ALLAPI_URL
-    const site = import.meta.env.VITE_ALLAPI_SITE_ID
+    // Only the public collector URL and workspace site ID belong in the browser.
+    const production = import.meta.env.PROD
+    if (production && window.location.origin !== 'https://anujraj.me') return
+    const base = production
+      ? 'https://allapi-prod.onrender.com'
+      : import.meta.env.VITE_ALLAPI_URL
+    const site = production
+      ? '36a5598d-d555-41c5-8cae-d547fd9fbd47'
+      : import.meta.env.VITE_ALLAPI_SITE_ID
     if (!base || !site || navigator.globalPrivacyControl || window.AllAPI) return
-    if (import.meta.env.PROD && !base.startsWith('https://')) return
 
     const script = document.createElement('script')
     script.src = new URL('/tracker.js', base).href
