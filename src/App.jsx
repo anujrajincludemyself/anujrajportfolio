@@ -5,7 +5,7 @@ const git = 'https://github.com/anujrajincludemyself'
 const linkedin = 'https://www.linkedin.com/in/anujrajmish'
 const email = 'anujraj24go@gmail.com'
 const projects = [
-  ['AllAPI', 'SaaS · In development', 'I’m building an analytics workspace where teams can connect multiple websites, track visits and explore SEO reports from one dashboard.', '', 'React · Node.js · PostgreSQL'],
+  ['AllAPI', 'SaaS · In development', 'I’m building an analytics workspace where teams can connect multiple websites, track visits and explore SEO reports from one dashboard.', 'https://allapi-prod-front.vercel.app/', 'React · Node.js · PostgreSQL'],
   ['TASDEEQ', 'Media verification', 'Checks articles against 12 writing-style features and scans up to 20 video frames for signs of editing. Three NLP providers and a local fallback keep analysis available.', 'https://fake-news-detection-seven-delta.vercel.app/', 'FastAPI · OpenCV · React', '/fake-news-detection'],
   ['Khilao', 'Recipe community', 'Share recipes, upload photos and generate ideas with Groq. I added private recipe histories and cut the JavaScript bundle by 48% with code splitting.', 'https://khilao-com.vercel.app/', 'React · Node.js · MongoDB', '/-Khilao.com'],
   ['NCPL', 'Freelance · Construction', 'Built a project catalogue and quote request form so prospective clients can explore the firm’s work and discuss a build.', 'https://www.ncplorg.com/', 'Next.js · TypeScript']
@@ -28,7 +28,7 @@ function App() {
   const [selected, select] = useState(0)
   return <>
     <header id="top"><nav>
-      <a className="brand" href="#top"><img src="/peacock.svg" alt=""/>Anuj Raj</a>
+      <a className="brand" href="#top">Anuj Raj</a>
       <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a>
       <a className="outline" href="#contact">Let’s talk <ArrowUpRight/></a>
     </nav></header>
