@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "anujrajportfolio.vercel.app"
+        }
+      ],
+      "destination": "https://anujraj.me/:path*",
+      "permanent": false
+    }
+  ]
+}
